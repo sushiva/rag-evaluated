@@ -67,35 +67,21 @@ if 'api_valid' not in st.session_state:
 # Load data
 @st.cache_data
 def load_data():
-    """Load evaluation results (optional - for display purposes only)"""
-    auto_eval = None
-    golden_eval = None
-    report = None
-    
-    # These files are optional - app works without them
+    """Load all evaluation results"""
     try:
         auto_eval_path = BASE_DIR / 'results' / 'auto_evaluation.json'
-        if auto_eval_path.exists():
-            auto_eval = json.load(open(auto_eval_path))
-    except Exception:
-        pass  # Evaluation results are optional
-    
-    try:
         golden_eval_path = BASE_DIR / 'results' / 'golden_dataset_4metric_evaluation.json'
-        if golden_eval_path.exists():
-            golden_eval = json.load(open(golden_eval_path))
-    except Exception:
-        pass
-    
-    try:
         report_path = BASE_DIR / 'COMPREHENSIVE_CASE_STUDY_REPORT.txt'
-        if report_path.exists():
-            with open(report_path, 'r') as f:
-                report = f.read()
-    except Exception:
-        pass
-    
-    return auto_eval, golden_eval, report
+        
+        auto_eval = json.load(open(auto_eval_path))
+        golden_eval = json.load(open(golden_eval_path))
+        with open(report_path, 'r') as f:
+            report = f.read()
+        
+        return auto_eval, golden_eval, report
+    except FileNotFoundError as e:
+        st.error(f"Error loading data: {e}")
+        return None, None, None
 
 # Validate API key
 def validate_api_key(provider, api_key):
@@ -323,7 +309,7 @@ def load_report():
         with open(report_path, 'r') as f:
             return f.read()
     except Exception as e:
-        st.info("ℹ️ Comprehensive report not available (optional)")
+        st.error(f"Could not load report: {e}")
         return None
 
 # Main app
@@ -336,8 +322,8 @@ def main():
     auto_eval, golden_eval, report = load_data()
     
     if auto_eval is None:
-        st.info("ℹ️ Evaluation results not loaded. Core RAG functionality works without them!")
-        
+        st.error(f"Could not load evaluation results")
+        return
     
     # Setup API key and model selection in sidebar
     api_key_valid = setup_multi_model_sidebar()

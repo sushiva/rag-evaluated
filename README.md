@@ -200,3 +200,16 @@ Shiva - ML/Data Science Portfolio Project
 
 **⭐ If you find this project useful, please star it on GitHub!**
 
+
+## 📊 Evaluation Framework
+
+This version includes comprehensive evaluation:
+
+- **249 auto-generated questions** across 3 complexity levels
+- **15 expert-curated questions** with 4-metric analysis
+- **Retrieval Accuracy**: 77.9%
+- **Semantic Similarity**: 0.787
+
+See results in the app under "Retrieval Evaluation" and "Generation Quality" tabs.
+
+For a simpler version without evaluation, see: [rag-basic](https://github.com/sushiva/rag-basic)
